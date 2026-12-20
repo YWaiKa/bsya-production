@@ -1,0 +1,136 @@
+footer.end {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(54px, 7vw, 144px) var(--pad) 24px;
+  background: linear-gradient(145deg, var(--panel), var(--bg));
+  letter-spacing: -0.02em;
+}
+.endLead,
+.credits,
+.endActions,
+.credits a,
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.endLead,
+.credits {
+  justify-content: space-between;
+}
+.endLead h2 {
+  font-size: clamp(45px, 5.75vw, 130px);
+  letter-spacing: -0.065em;
+}
+.endLead em {
+  color: var(--a);
+  font-style: normal;
+}
+.endActions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 48%;
+}
+.endActions .btn {
+  min-height: 60px;
+  padding-inline: 28px;
+  gap: 22px;
+}
+.endLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin-block: clamp(60px, 6vw, 120px);
+  font-size: clamp(16px, 1.2vw, 24px);
+}
+.endLinks > div {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 7px;
+  overflow-wrap: anywhere;
+}
+.endLinks small {
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.endLinks a:hover,
+.credits a:hover {
+  color: var(--a);
+}
+.availability {
+  gap: 9px;
+}
+.availability:before {
+  content: "";
+  background: var(--a);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 14px var(--a);
+}
+footer.end svg.signature {
+  width: 100%;
+  height: auto;
+  font: 650 150px var(--display);
+  letter-spacing: -9px;
+  color: color-mix(in srgb, var(--fg) 90%, var(--a));
+}
+.end:before {
+  content: "";
+  position: absolute;
+  inset: auto -12% 0;
+  height: 22vw;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 108%, #8448ff50, transparent 68%);
+}
+.credits {
+  font-size: 14px;
+  margin-top: 30px;
+}
+.credits a {
+  gap: 6px;
+  min-height: 44px;
+}
+@media (max-width: 940px) {
+  .endLead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .endActions {
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+  .endLinks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .endLinks > div:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 560px) {
+  .endLead h2 {
+    font-size: 10.4vw;
+  }
+  .endLinks {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .endLinks small {
+    margin-bottom: 4px;
+  }
+  .endActions .btn {
+    padding: 10px 15px;
+    min-height: 48px;
+    gap: 8px;
+  }
+  .credits {
+    font-size: 12px;
+    margin-top: 16px;
+  }
+}
+

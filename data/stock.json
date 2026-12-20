@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-20",
+  "items": [
+    {
+      "collection": "Instant Ramen",
+      "collection_slug": "instantramen",
+      "num": 225238,
+      "model": "Sausage Duo",
+      "model_rarity": 25,
+      "backdrop": "Mexican Pink",
+      "price_rub": 936,
+      "cover": "studio/instantramen-225238.webp",
+      "link": "https://notonly.top/?gift=instantramen-225238"
+    },
+    {
+      "collection": "Vice Cream",
+      "collection_slug": "vicecream",
+      "num": 435284,
+      "model": "Cherry On Top",
+      "model_rarity": 30,
+      "backdrop": "Indigo Dye",
+      "price_rub": 941,
+      "cover": "studio/vicecream-435284.webp",
+      "link": "https://notonly.top/?gift=vicecream-435284"
+    },
+    {
+      "collection": "Snake Box",
+      "collection_slug": "snakebox",
+      "num": 85308,
+      "model": "Buttercup",
+      "model_rarity": 30,
+      "backdrop": "Burgundy",
+      "price_rub": 943,
+      "cover": "studio/snakebox-85308.webp",
+      "link": "https://notonly.top/?gift=snakebox-85308"
+    }
+  ],
+  "manual": true
+}

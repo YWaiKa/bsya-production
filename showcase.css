@@ -1,0 +1,353 @@
+.motionHead,
+.launchGifts {
+  display: grid;
+  grid-template-columns: 48% 49%;
+  align-items: center;
+  gap: 3%;
+  padding: 6vw var(--pad);
+}
+.motionHead h1,
+.launchGifts h1 {
+  font-size: 6.25vw;
+  margin: 22px 0;
+}
+.motionHead em {
+  font-style: normal;
+  color: var(--a);
+}
+.motionHead p,
+.launchGifts p {
+  max-width: 42ch;
+  font-size: clamp(16px, 1.3vw, 24px);
+  color: var(--muted);
+}
+.reelHero,
+figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--panel);
+}
+.reelHero video,
+figure img {
+  width: 100%;
+  display: block;
+}
+.reelHero span,
+.filmOpen span {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  background: #111119b0;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 19px;
+  border-radius: 50px;
+  backdrop-filter: blur(16px);
+}
+.filters {
+  margin: 0 var(--pad);
+  gap: 8px;
+}
+.filters button {
+  position: relative;
+}
+.filters button div {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  border-radius: 50px;
+}
+.filters button span {
+  position: relative;
+}
+.filters button[aria-pressed="true"] {
+  color: var(--bg);
+}
+.films,
+.giftShelf,
+.purchase ol,
+.perks {
+  display: grid;
+  gap: 3vw;
+}
+.films {
+  margin-top: 42px;
+  grid-template-columns: 40% 1fr;
+  align-items: start;
+}
+.films .card {
+  position: relative;
+  min-width: 0;
+}
+.films .card:first-child {
+  grid-row: span 2;
+}
+.films .card:only-child {
+  width: min(920px, 100%);
+  grid-column: 1/-1;
+}
+.films .card:only-child img {
+  max-height: 68vh;
+  object-fit: contain;
+}
+.films .heading {
+  margin: 16px 0;
+  flex-direction: row;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.films h3 {
+  color: var(--fg);
+}
+.still,
+.filmOpen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.still:not(.playing) {
+  opacity: 0;
+}
+figure:has(img[hidden]) .still {
+  position: static;
+  opacity: 1;
+}
+.filmOpen span {
+  top: 14px;
+  bottom: auto;
+  left: 12px;
+}
+.filmOpen:hover span {
+  background: #6950bb;
+}
+.register {
+  margin-top: 12px;
+}
+.audio {
+  display: flex;
+  align-items: center;
+  gap: 0.22%;
+  height: 24px;
+  position: relative;
+  margin: 8px auto;
+}
+.audio i {
+  flex: 1;
+  background: var(--a);
+  opacity: 0.7;
+}
+.audio b {
+  position: absolute;
+  height: 100%;
+  width: 2px;
+  background: var(--fg);
+}
+.hosted iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: none;
+}
+.launchGifts {
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 75% 48%,
+      #593995 0%,
+      #271944 26%,
+      transparent 55%
+    ),
+    #100e19;
+  perspective: 1200px;
+}
+.launchGifts small {
+  color: var(--a);
+}
+.offerSelect {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 32px 0 16px;
+}
+.launchGifts p {
+  min-height: 4.7em;
+}
+.shopCTA {
+  margin-top: 20px;
+}
+.fan {
+  position: relative;
+  aspect-ratio: 1.2;
+  transform-style: preserve-3d;
+}
+.fan > div {
+  width: 56%;
+  position: absolute;
+  left: 22%;
+  top: 9%;
+  background: linear-gradient(145deg, #fff5, #ffffff0a 42%, #c2baff2b);
+  border: 1px solid #fff6;
+  padding: 2%;
+  border-radius: 9%;
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 40px 65px #07021e88,
+    inset 1px 2px 6px #fff3;
+  transition: translate 0.65s;
+}
+.fan img {
+  width: 100%;
+  display: block;
+  border-radius: 14%;
+}
+.fan b {
+  display: block;
+  text-align: center;
+  padding: 5% 0;
+  font-size: clamp(11px, 1vw, 22px);
+}
+.fan > div:first-child {
+  transform: translate(-36%, 3%) rotate(-19deg) rotateY(15deg);
+}
+.fan > div:last-child {
+  transform: translate(36%, 4%) rotate(18deg) rotateY(-15deg);
+}
+.fan > div:nth-child(2) {
+  transform: translateZ(62px) rotate(5deg);
+  z-index: 2;
+}
+.fan:hover > div:first-child {
+  translate: -9% -3%;
+}
+.fan:hover > div:last-child {
+  translate: 9% -3%;
+}
+.giftShelf,
+.purchase ol,
+.perks {
+  grid-template-columns: repeat(3, 1fr);
+}
+.perks {
+  padding: 32px var(--pad);
+  background: var(--panel);
+}
+.perks span,
+.collectible h3 {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.perks svg,
+.purchase small {
+  color: var(--a);
+}
+.collectible > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.collectible img {
+  display: block;
+  width: 100%;
+  transition: scale 0.55s;
+}
+.collectible:hover img {
+  scale: 1.06;
+}
+.collectible b {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: #13111d9e;
+  color: white;
+  backdrop-filter: blur(10px);
+  padding: 9px 16px;
+  border-radius: 32px;
+  font-size: 12px;
+}
+.collectible h3 {
+  justify-content: space-between;
+  margin: 18px 0 8px;
+}
+.collectible span,
+.purchase p {
+  color: var(--muted);
+}
+.cost {
+  display: block;
+  color: var(--a);
+  font-size: 23px;
+}
+.picks > small {
+  display: block;
+  margin-top: 30px;
+}
+.purchase ol {
+  padding: 0;
+  list-style: none;
+  margin-bottom: 36px;
+}
+.purchase li {
+  background: var(--panel);
+  padding: 2.5vw;
+  border-radius: 22px;
+}
+.purchase h3 {
+  margin: 24px 0 14px;
+}
+@media (max-width: 900px) {
+  .perks,
+  .giftShelf,
+  .purchase ol {
+    gap: 16px;
+  }
+  .collectible b {
+    font-size: 10px;
+    padding: 6px;
+  }
+  .collectible h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 720px) {
+  .motionHead,
+  .launchGifts,
+  .films,
+  .perks,
+  .giftShelf,
+  .purchase ol {
+    grid-template-columns: 100%;
+    gap: 30px;
+  }
+  .launchGifts,
+  .motionHead {
+    padding-block: 36px;
+  }
+  .motionHead h1,
+  .launchGifts h1 {
+    font-size: 12vw;
+  }
+  .fan {
+    margin: 10px 5% 28px;
+  }
+  .offerSelect button,
+  .filters button {
+    font-size: 11px;
+    padding: 7px;
+  }
+  .purchase li {
+    padding: 26px;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1000px) {
+  .offerSelect button {
+    font-size: 11px;
+    padding: 7px;
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Forma",
+    "category": "Архитектура",
+    "en": "Architecture",
+    "url": "demo/forma/",
+    "cover": "art/forma.webp",
+    "task": "Помочь семье выбрать загородный дом до первой встречи с архитектором.",
+    "taskEn": "Help families choose a house before meeting the architect.",
+    "solution": "Панорама задаёт масштаб дома. Поэтажные планы и расчёт стоимости меняются вместе с площадью участка.",
+    "solutionEn": "A panorama establishes scale. Plans and estimates respond to changes in plot size.",
+    "screens": [
+      "studio/forma.webp"
+    ]
+  },
+  {
+    "title": "SHIFT",
+    "category": "Стритвир",
+    "en": "Streetwear",
+    "url": "demo/shift/",
+    "cover": "art/shift.webp",
+    "task": "Сократить путь от лукбука до заказа вещи из нового дропа.",
+    "taskEn": "Shorten the path from lookbook to checkout for a new drop.",
+    "solution": "Покупатель сравнивает цвета прямо в каталоге и проверяет заказ в выдвижной корзине, не теряя место на странице.",
+    "solutionEn": "Shoppers compare colors in the product grid and review a sliding cart without losing their place.",
+    "screens": [
+      "studio/shift.webp"
+    ]
+  },
+  {
+    "title": "GRID / 24",
+    "category": "Киберспорт",
+    "en": "Esports",
+    "url": "demo/grid/",
+    "cover": "art/grid.webp",
+    "task": "Объединить результаты заездов и подготовку к следующему гран-при.",
+    "taskEn": "Connect race results with preparation for the next Grand Prix.",
+    "solution": "Таблица меняется при выборе трассы. Рядом с календарём гонок пилот подбирает класс и машину.",
+    "solutionEn": "Track filters update the leaderboard. Drivers choose their class and car alongside the race calendar.",
+    "screens": [
+      "studio/grid.webp"
+    ]
+  },
+  {
+    "title": "Cotto",
+    "category": "Кофейня",
+    "en": "Coffee shop",
+    "url": "demo/cotto/",
+    "cover": "art/cotto.webp",
+    "task": "Дать гостю возможность собрать свой напиток до визита в кофейню.",
+    "taskEn": "Let visitors build a drink before visiting the coffee bar.",
+    "solution": "Меню разделено по способу приготовления. При смене зерна, объёма или молока сразу видна новая цена.",
+    "solutionEn": "The menu groups drinks by brew method. Changing beans, size or milk updates the price instantly.",
+    "screens": [
+      "studio/cotto.webp"
+    ]
+  },
+  {
+    "title": "Mint",
+    "category": "Web3-дашборд",
+    "en": "Web3 dashboard",
+    "url": "demo/mint/",
+    "cover": "art/mint.webp",
+    "task": "Показать движение активов и условия обмена на одном экране.",
+    "taskEn": "Put portfolio performance and exchange terms on one screen.",
+    "solution": "График показывает динамику за выбранный период. В соседнем блоке можно проверить курс и сумму обмена ETH на USDT.",
+    "solutionEn": "The chart follows the selected period. An adjacent swap panel shows the rate and estimated USDT output for ETH.",
+    "screens": [
+      "studio/mint.webp"
+    ]
+  },
+  {
+    "title": "echo.ai",
+    "category": "Сервис транскрибации",
+    "en": "Transcription",
+    "url": "demo/echo/",
+    "cover": "art/echo.webp",
+    "task": "Ускорить поиск нужной реплики в длинной записи.",
+    "taskEn": "Find the right line in a long recording faster.",
+    "solution": "Текст синхронизирован со звуком. Выбор слова переносит слушателя к нужной секунде записи.",
+    "solutionEn": "Words are synced to audio. Selecting a word jumps straight to that moment in the recording.",
+    "screens": [
+      "studio/echo.webp"
+    ]
+  }
+]

@@ -1,0 +1,75 @@
+.screen {
+  width: min(94vw, 1100px, 144dvh);
+  max-width: 100%;
+  max-height: 100dvh;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  padding: 0;
+}
+.screen.vertical {
+  width: min(95vw, max(330px, 47dvh));
+}
+.screen::backdrop {
+  background: #09090fdf;
+}
+.viewer {
+  background: var(--panel);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: 96dvh;
+}
+.viewer video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: calc(95dvh - 106px);
+  object-fit: contain;
+  cursor: pointer;
+  background: #0c0c10;
+}
+.viewer .bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 4px 15px;
+  gap: 8px;
+}
+.viewer .bar button {
+  border: 0;
+  padding: 0;
+  min-width: 32px;
+  width: 32px;
+}
+.viewer output {
+  font: 11px var(--mono);
+  white-space: nowrap;
+}
+.viewer input[type="range"] {
+  margin: 0;
+  flex: 1;
+  cursor: pointer;
+  height: 36px;
+  border: 0;
+}
+.viewer:fullscreen,
+.screen.expanded,
+.screen.expanded .viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+}
+.viewer:fullscreen video,
+.expanded video {
+  max-height: calc(100dvh - 104px);
+}
+@media (max-width: 500px) {
+  .viewer .bar {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+  .viewer output {
+    font-size: 10px;
+  }
+}
+

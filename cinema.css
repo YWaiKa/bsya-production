@@ -1,0 +1,111 @@
+html.loadingStudio {
+  overflow: hidden;
+}
+.introCurtain,
+.pageCurtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0b0b0d;
+  color: #faf9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 25px;
+  font: clamp(20px, 2.4vw, 48px) var(--mono);
+  width: 100%;
+  height: 100%;
+  clip-path: inset(0);
+}
+.introCurtain svg {
+  width: min(44vw, 460px);
+}
+.pageCurtain {
+  clip-path: none;
+  color: #bda0ff;
+  box-shadow:
+    0 -6px 45px #9459ff88,
+    inset 0 2px #caabff;
+}
+.pageCurtain strong {
+  font: 550 8.5vw/0.95 var(--display);
+  letter-spacing: -0.07em;
+  color: white;
+}
+.mast h1 i,
+.maskWord > span {
+  display: inline-block;
+  font-style: normal;
+}
+.mast h1 {
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+}
+.manifest {
+  display: none;
+  position: absolute;
+  inset: 0;
+  padding: var(--pad);
+  place-content: center;
+  pointer-events: none;
+  background: #07071755;
+  font-size: clamp(36px, 5vw, 110px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  font-weight: 510;
+  text-wrap: pretty;
+  text-align: center;
+}
+.maskWord {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.06em;
+  margin: -0.08em -0.06em;
+}
+.gallery .artwork img,
+.gallery .artwork canvas {
+  position: absolute;
+  top: -12%;
+  height: 124%;
+  width: 100%;
+}
+.gallery canvas {
+  pointer-events: none;
+}
+.gallery .peek {
+  font-size: 11px;
+  width: 124px;
+}
+.story::backdrop {
+  background: #05040b99;
+  backdrop-filter: blur(20px);
+}
+.stages article {
+  position: relative;
+  isolation: isolate;
+}
+.stages article:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at center, #fff9, transparent 65%);
+  translate: -100% 0;
+  transition: translate 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stages article:hover:before {
+  translate: 0 0;
+}
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .mast .introText,
+  .mast h1 i,
+  .manifest {
+    will-change: transform, opacity;
+  }
+  .mast {
+    contain: paint;
+  }
+}
+

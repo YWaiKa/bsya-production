@@ -1,0 +1,399 @@
+@import "@fontsource-variable/inter";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource-variable/unbounded";
+:root {
+  --bg: #09090d;
+  --fg: #f6f5fb;
+  --panel: #16161d;
+  --a: #c4abff;
+  --muted: #a9a8b4;
+  --line: #ffffff26;
+  --mono: "IBM Plex Mono", monospace;
+  --display: "Inter Variable", sans-serif;
+  --headline: "Unbounded Variable", sans-serif;
+  --pad: clamp(20px, 5vw, 120px);
+  --gap: clamp(86px, 9vw, 180px);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f4f3f6;
+  --panel: white;
+  --fg: #16131a;
+  --a: #5c36b3;
+  --line: #0002;
+  --muted: #585360;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+  font: 450 16px/1.5 var(--display);
+  transition:
+    color 0.4s,
+    background 0.4s;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+a,
+button,
+input,
+textarea,
+select {
+  color: inherit;
+  font: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.27s,
+    color 0.27s;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--a);
+  outline-offset: 4px;
+}
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+:where(main, header, footer) svg:not(.logo svg) {
+  width: 20px;
+  height: 20px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 550;
+  letter-spacing: -0.052em;
+  line-height: 1.04;
+}
+h2 {
+  font-size: clamp(36px, 6.45vw, 142px);
+}
+h3 {
+  font-size: clamp(24px, 2.1vw, 44px);
+  letter-spacing: -0.045em;
+}
+small,
+.kicker,
+.register {
+  font: 12px/1.5 var(--mono);
+  color: var(--muted);
+}
+.row,
+.actions,
+.tools,
+header,
+nav,
+footer,
+.heading,
+.register,
+.caseBar,
+.caption,
+.workTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row {
+  flex-wrap: wrap;
+}
+.btn,
+.primary,
+.icon,
+.caseBar button,
+.viewer button,
+.offerSelect button,
+.field button,
+.filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 44px;
+}
+.btn,
+.primary {
+  font-weight: 550;
+  font-size: 15px;
+  letter-spacing: -0.025em;
+  padding: 15px 25px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+}
+.primary,
+.shopCTA {
+  background: var(--a);
+  color: var(--bg);
+  border-color: transparent;
+}
+.btn:hover,
+.primary:hover {
+  color: var(--bg);
+  background: var(--fg);
+}
+.icon,
+.caseBar button {
+  width: 44px;
+}
+.icon:hover,
+.caseBar button:hover,
+.plain:hover,
+footer > a:hover {
+  color: var(--a);
+}
+header,
+footer {
+  padding: 0 var(--pad);
+  justify-content: space-between;
+}
+header {
+  height: 92px;
+  position: relative;
+  z-index: 5;
+}
+.logo {
+  width: 100px;
+  display: block;
+}
+.logo span {
+  display: none;
+}
+.logo svg {
+  width: 100%;
+}
+nav {
+  gap: clamp(16px, 2.1vw, 44px);
+}
+nav a,
+.tools {
+  font-size: 14px;
+  font-weight: 510;
+  letter-spacing: -0.028em;
+}
+nav a {
+  position: relative;
+  color: var(--muted);
+}
+nav a:is(:hover, .active),
+.tools .active {
+  color: var(--fg);
+}
+nav a.active:after {
+  content: "";
+  position: absolute;
+  inset: auto 50% -11px;
+  width: 5px;
+  height: 5px;
+  background: var(--a);
+  border-radius: 50%;
+}
+.tools .plain {
+  color: var(--muted);
+  font-size: 12px;
+}
+.contact {
+  padding: 10px 20px;
+  font-size: 14px;
+  background: var(--fg);
+  color: var(--bg);
+}
+.contact:hover {
+  background: var(--a);
+}
+.burger {
+  display: none;
+}
+footer {
+  padding-block: 52px;
+  flex-wrap: wrap;
+  background: var(--panel);
+}
+#root:has(.mast) > header,
+.mast,
+.launchGifts {
+  --bg: #080811;
+  --fg: #faf9ff;
+  --a: #c9b5ff;
+  --muted: #cdccda;
+  --line: #ffffff4d;
+  color: var(--fg);
+}
+#root:has(.mast) > header {
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+#work,
+.process,
+#brief,
+.picks,
+.purchase,
+.films {
+  margin: var(--gap) var(--pad);
+}
+.heading,
+.register {
+  justify-content: space-between;
+}
+.heading,
+.workTitle,
+.picks h2,
+.purchase h2 {
+  margin-bottom: clamp(32px, 4.4vw, 96px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.caseBar {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  padding: 12px var(--pad);
+  z-index: 3;
+}
+.caseBar div {
+  flex: 1;
+}
+input,
+textarea,
+select {
+  padding: 13px;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 10px;
+  accent-color: var(--a);
+}
+#root > .page {
+  max-width: 1050px;
+  margin: auto;
+  padding: 5vw;
+}
+.panel,
+fieldset {
+  min-width: 0;
+  background: var(--panel);
+  padding: 20px;
+  border: 0;
+  margin: 20px 0;
+}
+.panel input,
+.panel select,
+fieldset button {
+  margin: 6px 0 14px;
+  padding: 10px;
+  border: 1px solid var(--line);
+}
+#root:has(> .demo) {
+  width: 92%;
+  margin: auto;
+}
+@media (max-width: 1050px) {
+  .burger {
+    display: flex;
+  }
+  header {
+    height: 74px;
+  }
+  nav {
+    display: none;
+  }
+  nav.show {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 36px 5%;
+    display: grid;
+    background: var(--bg);
+    font-size: 20px;
+    gap: 24px;
+  }
+  nav a {
+    font-size: 20px;
+  }
+  nav a.active:after {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .contact {
+    display: none;
+  }
+  .logo {
+    width: 81px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .actions {
+    gap: 6px;
+  }
+  .actions .btn,
+  footer .btn {
+    font-size: 13px;
+    padding: 12px;
+    gap: 6px;
+  }
+  footer {
+    gap: 24px;
+  }
+}
+:root[data-reduced] {
+  *,
+  *:after,
+  *:before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.field button,
+.filters button,
+.offerSelect button {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  font-size: 14px;
+}
+:is(.field, .filters, .offerSelect) button:hover {
+  border-color: var(--a);
+}
+:is(.field, .offerSelect) button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+
+@media (max-width: 480px) {
+  .tools .motionToggle {
+    width: 32px;
+  }
+  .tools .motionToggle svg {
+    width: 16px;
+  }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "title": "VOLT / Berry",
+    "category": "Reels / Shorts",
+    "cover": "studio/volt.webp",
+    "url": "videos/volt_berry.mp4"
+  },
+  {
+    "title": "NEXUS / Pay",
+    "category": "YouTube",
+    "cover": "studio/nexus.webp",
+    "url": "videos/nexus_pay.mp4"
+  },
+  {
+    "title": "AURA / X1",
+    "category": "Product Motion",
+    "cover": "studio/aura.webp",
+    "url": "videos/aura_x1.mp4"
+  }
+]
+

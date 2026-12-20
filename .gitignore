@@ -1,0 +1,6 @@
+node_modules/
+dist/
+qc_*.png
+.env*
+
+studio-src/.venv/

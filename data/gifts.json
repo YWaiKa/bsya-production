@@ -1,0 +1,68 @@
+[
+  {
+    "collection": "Big Year",
+    "collection_slug": "bigyear",
+    "num": 56536,
+    "model": "Jelly Year",
+    "photos": [
+      [
+        160,
+        "https://nft.fragment.com/gift/bigyear-56536.small.jpg"
+      ],
+      [
+        320,
+        "https://nft.fragment.com/gift/bigyear-56536.medium.jpg"
+      ],
+      [
+        640,
+        "https://nft.fragment.com/gift/bigyear-56536.large.jpg"
+      ]
+    ],
+    "model_rarity": 5,
+    "backdrop": "Malachite"
+  },
+  {
+    "collection": "Vice Cream",
+    "collection_slug": "vicecream",
+    "num": 393296,
+    "model": "Birthday",
+    "photos": [
+      [
+        160,
+        "https://nft.fragment.com/gift/vicecream-393296.small.jpg"
+      ],
+      [
+        320,
+        "https://nft.fragment.com/gift/vicecream-393296.medium.jpg"
+      ],
+      [
+        640,
+        "https://nft.fragment.com/gift/vicecream-393296.large.jpg"
+      ]
+    ],
+    "model_rarity": 30,
+    "backdrop": "Lemongrass"
+  },
+  {
+    "collection": "Candy Cane",
+    "collection_slug": "candycane",
+    "num": 52384,
+    "model": "Neon Wave",
+    "photos": [
+      [
+        160,
+        "https://nft.fragment.com/gift/candycane-52384.small.jpg"
+      ],
+      [
+        320,
+        "https://nft.fragment.com/gift/candycane-52384.medium.jpg"
+      ],
+      [
+        640,
+        "https://nft.fragment.com/gift/candycane-52384.large.jpg"
+      ]
+    ],
+    "model_rarity": 20,
+    "backdrop": "Tomato"
+  }
+]
