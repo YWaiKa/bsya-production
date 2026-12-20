@@ -196,22 +196,6 @@ function Offer() {
       ),
       t("Выбрать подарок", "Shop gifts"),
     ],
-    [
-      "Telegram Stars",
-      t(
-        "Укажите получателя и количество звёзд. Сравните итоговую сумму на notonly.top до оплаты.",
-        "Enter a recipient and the number of Stars. Check the final amount on notonly.top before paying.",
-      ),
-      t("Проверить курс Stars", "Check the Stars rate"),
-    ],
-    [
-      "Telegram Premium",
-      t(
-        "Выберите срок подписки для себя или друга. Перед оплатой проверьте имя получателя в Telegram.",
-        "Choose a subscription period for yourself or a friend. Confirm the recipient’s Telegram username before paying.",
-      ),
-      t("Выбрать подписку", "Choose a subscription"),
-    ],
   ];
   const [selected, select] = useState(0);
   return (
