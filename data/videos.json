@@ -2,20 +2,25 @@
   {
     "title": "VOLT / Berry",
     "category": "Reels / Shorts",
-    "cover": "studio/volt.webp",
-    "url": "videos/volt_berry.mp4"
+    "url": "videos/volt_berry.mp4",
+    "cover": "studio/volt.webp"
   },
   {
     "title": "NEXUS / Pay",
     "category": "YouTube",
-    "cover": "studio/nexus.webp",
-    "url": "videos/nexus_pay.mp4"
+    "url": "videos/nexus_pay.mp4",
+    "cover": "studio/nexus.webp"
   },
   {
     "title": "AURA / X1",
     "category": "Product Motion",
-    "cover": "studio/aura.webp",
-    "url": "videos/aura_x1.mp4"
+    "url": "videos/aura_x1.mp4",
+    "cover": "studio/aura.webp"
+  },
+  {
+    "title": "Blud reels",
+    "category": "Reels / Shorts",
+    "url": "videos/c5149c6a-3e81-4ec9-b3fe-31588ac82dd1.mp4",
+    "cover": "art/9ce95f06-c8fa-45d4-9138-cf3598cce771.jpg"
   }
 ]
-
