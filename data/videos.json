@@ -18,9 +18,27 @@
     "cover": "studio/aura.webp"
   },
   {
-    "title": "Blud reels",
+    "title": "Victor Blud",
     "category": "Reels / Shorts",
     "url": "videos/c5149c6a-3e81-4ec9-b3fe-31588ac82dd1.mp4",
     "cover": "art/9ce95f06-c8fa-45d4-9138-cf3598cce771.jpg"
+  },
+  {
+    "title": "Surdin",
+    "category": "Reels / Shorts",
+    "url": "videos/f0417407-4c81-4999-8dd0-2fcb59dc4c24.mp4",
+    "cover": "art/af82fcce-6d2a-46cd-be4b-605f98d13597.png"
+  },
+  {
+    "title": "Patologoanatom",
+    "category": "Reels / Shorts",
+    "url": "videos/badf3c03-5d85-4c52-b52b-99cfaa1a4cf4.mp4",
+    "cover": "art/2d540413-c6ff-4c67-981b-977042f0367c.png"
+  },
+  {
+    "title": "Sleep",
+    "category": "Reels / Shorts",
+    "url": "videos/d1bbcf57-789d-4ea9-8c0e-f1957416140a.mp4",
+    "cover": "art/1f30d046-1d52-4a3e-b667-90bb41985026.png"
   }
 ]
