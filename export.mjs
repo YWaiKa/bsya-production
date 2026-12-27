@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs";
 const html = readFileSync("dist/index.html", "utf8");
 for (const route of [
   "video",
+  "design",
   "telegram-nft",
   "gifts",
   "admin",

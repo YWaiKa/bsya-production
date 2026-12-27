@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Kern",
+    "category": "Логотипы",
+    "en": "Logos",
+    "task": "Знак для архитектурного бюро, который читается и на фасаде, и на плане.",
+    "solution": "Модульная буква K собрана из трёх плоскостей. Негативное пространство задаёт перспективу.",
+    "taskEn": "A mark for architectural drawings and facades.",
+    "solutionEn": "Three planes form a K with a perspective cut.",
+    "cover": "art/design/d0.jpg",
+    "screens": [
+      "art/design/d0-alt.jpg"
+    ]
+  },
+  {
+    "title": "Оборот",
+    "category": "Афиши",
+    "en": "Posters",
+    "task": "Передать ритм серии ночных концертов.",
+    "solution": "Вместо фотографии исполнителя использовали оптическую спираль и крупный набор.",
+    "taskEn": "A poster series for late-night concerts.",
+    "solutionEn": "An optical spiral and bold type set the tempo.",
+    "cover": "art/design/d1.jpg",
+    "screens": [
+      "art/design/d1-alt.jpg"
+    ]
+  },
+  {
+    "title": "Bruma",
+    "category": "Айдентика",
+    "en": "Identity",
+    "task": "Объединить разные сорта кофе одной системой упаковки.",
+    "solution": "Изгибы зёрен повторяются на этикетках. Сорт и способ заваривания легко найти по цвету.",
+    "taskEn": "A packaging system for a range of coffees.",
+    "solutionEn": "Bean contours repeat on the labels, with color coding for origins and brew methods.",
+    "cover": "art/design/d2.jpg",
+    "screens": [
+      "art/design/d2-alt.jpg"
+    ]
+  },
+  {
+    "title": "Tempo Run",
+    "category": "Соцсети",
+    "en": "Social",
+    "task": "Оформить серию анонсов для бегового клуба.",
+    "solution": "Наклонный заголовок и контрастный цвет связывают обложки и вертикальные публикации.",
+    "taskEn": "A social series for a running club.",
+    "solutionEn": "Slanted type and signal colors tie the posts together.",
+    "cover": "art/design/d3.jpg",
+    "screens": [
+      "art/design/d3-alt.jpg"
+    ]
+  },
+  {
+    "title": "Река",
+    "category": "Логотипы",
+    "en": "Logos",
+    "task": "Разработать узнаваемый символ для базы отдыха у воды.",
+    "solution": "Линия берега образует букву Р. Знак сохраняет силуэт на тёмном фоне и в одном цвете.",
+    "taskEn": "A riverside retreat identity.",
+    "solutionEn": "A shoreline draws the Cyrillic initial in a single color.",
+    "cover": "art/design/d4.jpg",
+    "screens": [
+      "art/design/d4-alt.jpg"
+    ]
+  },
+  {
+    "title": "Forma / Light",
+    "category": "Афиши",
+    "en": "Posters",
+    "task": "Собрать афишу архитектурной выставки о естественном свете.",
+    "solution": "Текст следует линиям интерьера, а крупный индекс работает как часть экспозиции.",
+    "taskEn": "An exhibition poster exploring natural light.",
+    "solutionEn": "A large index and type aligned with the interior extend the exhibition identity.",
+    "cover": "art/design/d5.jpg",
+    "screens": [
+      "art/design/d5-alt.jpg"
+    ]
+  }
+]

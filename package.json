@@ -7,7 +7,7 @@
     "dev": "vite",
     "preview": "vite preview",
     "password": "node password.mjs",
-    "test": "python verify.py"
+    "test": "python tools/studio_check.py"
   },
   "keywords": [],
   "author": "",

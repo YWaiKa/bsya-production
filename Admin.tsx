@@ -3,8 +3,13 @@ import { categories, root } from "./shared";
 import access from "./access.json";
 type Row = Record<string, string>;
 const encoder = new TextEncoder();
-const files = ["videos", "sites", "config", "stock"];
+const files = ["videos", "sites", "design", "config", "stock", "testimonials"];
 const labels: Row = {
+  author: "Имя для публикации",
+  project: "Проект или компания",
+  quote: "Текст отзыва",
+  quoteEn: "Английский перевод (по желанию)",
+  source: "Публичная ссылка на оригинал (по желанию)",
   task: "Задача",
   taskEn: "Задача EN",
   solution: "Решение",
@@ -60,6 +65,8 @@ async function unlock(pass: string) {
 }
 
 const templates: Record<string, Row> = {
+  design: {title:"", category:"", en:"", cover:"", task:"", taskEn:"", solution:"", solutionEn:"", screens:""},
+  testimonials: {author:"", project:"", quote:"", quoteEn:"", source:""},
   videos: { title: "", category: categories[0], url: "", cover: "" },
   sites: {
     title: "",
@@ -109,7 +116,7 @@ export default function Admin() {
                 model_rarity: Math.round(Number(r.model_rarity) * 10),
               })),
             }
-          : file === "sites"
+          : file === "sites" || file === "design"
             ? rows.map((r) => ({ ...r, screens: screens(r) }))
             : rows;
     return JSON.stringify(data, null, 2) + "\n";
@@ -153,7 +160,7 @@ export default function Admin() {
         ? location.hostname.split(".")[0] +
             "/" +
             (root.split("/")[1] || location.hostname)
-        : "",
+        : "YWaiKa/bsya-production",
     );
   const [rows, set] = useState<Row[]>([]),
     [file, select] = useState("videos"),
@@ -215,7 +222,7 @@ export default function Admin() {
       records.map((r: Row & { screens?: string[] }) => ({
         ...templates[name],
         ...r,
-        ...(name === "sites" ? { screens: (r.screens || []).join("\n") } : {}),
+        ...(name === "sites" || name === "design" ? { screens: (r.screens || []).join("\n") } : {}),
         ...(name === "stock"
           ? { model_rarity: String(Number(r.model_rarity) / 10) }
           : {}),
@@ -249,6 +256,12 @@ export default function Admin() {
     update(rows.map((row, j) => (i === j ? { ...row, url } : row)));
   }
   async function save() {
+    if (file === "testimonials") {
+      if (rows.some((r) => !r.author.trim() || !r.quote.trim() || !r.project.trim())) {
+        throw Error("У каждого отзыва должны быть автор, проект и текст.");
+      }
+      if (rows.length && !confirm("Опубликовать отзывы на сайте и в открытом репозитории? Убедитесь, что авторы разрешили публикацию текста и имён.")) return;
+    }
     {
       for (const r of rows)
         if (screens(r).some((v) => !media.test(v)))
@@ -292,9 +305,9 @@ export default function Admin() {
     );
   }
   return (
-    <div className="page">
+    <main className="page adminPage">
       <a href={root}>← BSYA</a>
-      <h2>Управление сайтом</h2>
+      <h1>Управление сайтом</h1>
       {!token ? (
         <form
           className="panel"
@@ -355,7 +368,7 @@ export default function Admin() {
                     run(() => load(f));
                 }}
               >
-                {["Видео", "Сайты", "Контакты и статистика", "Подарки"][i]}
+                {["Видео", "Сайты", "Графический дизайн", "Контакты", "Подарки", "Отзывы"][i]}
               </button>
             ))}
             <button onClick={() => location.reload()}>Выйти</button>
@@ -381,6 +394,11 @@ export default function Admin() {
                   </small>
                 )}
               </div>
+              {file === "testimonials" && (
+                <p className="panelHint">
+                  Публикуйте только согласованные с клиентом отзывы. Указывайте публичную ссылку, если она есть. Не вставляйте ссылки на личные переписки и контактные данные. Если список пуст, раздел скрыт.
+                </p>
+              )}
               {file === "stock" && (
                 <>
                   <label>
@@ -415,6 +433,18 @@ export default function Admin() {
               )}
               {rows.map((row, i) => (
                 <div className="panel" key={i}>
+                  {file !== "config" && <div className="adminSort">
+                    <strong>{i + 1}. {row.title || row.author || row.collection || "Новая запись"}</strong>
+                    <div className="row">
+                      {[-1, 1].map((dir) =>
+                        <button key={dir} type="button" disabled={!rows[i + dir]}
+                          onClick={() => {
+                            const next = rows.slice();
+                            [next[i], next[i + dir]] = [next[i + dir], next[i]];
+                            update(next);
+                          }}>{dir < 0 ? "Выше" : "Ниже"}</button>)}
+                    </div>
+                  </div>}
                   {file === "videos" && (
                     <label>
                       Видеофайл · MP4 / WebM до 25 МБ
@@ -433,6 +463,8 @@ export default function Admin() {
                   {Object.keys(templates[file] || row).map((k) => {
                     const edit = (v: string) => change(i, k, v);
                     const long = [
+                      "quote",
+                      "quoteEn",
                       "task",
                       "solution",
                       "taskEn",
@@ -446,7 +478,7 @@ export default function Admin() {
                     ].includes(k);
                     const optional =
                       file === "config" ||
-                      ["taskEn", "solutionEn", "screens", "en"].includes(k) ||
+                      ["taskEn", "solutionEn", "screens", "en", "quoteEn", "source"].includes(k) ||
                       (file === "videos" && k === "url");
                     return (
                       <div key={k}>
@@ -482,7 +514,7 @@ export default function Admin() {
                                   ? "number"
                                   : k === "email"
                                     ? "email"
-                                    : "text"
+                                    : k === "source" ? "url" : "text"
                               }
                               min={k === "model_rarity" ? 0 : 1}
                               max={k === "model_rarity" ? 100 : undefined}
@@ -494,7 +526,7 @@ export default function Admin() {
                                     : 1
                               }
                               pattern={
-                                k === "link"
+                                k === "source" ? "https://.+" : k === "link"
                                   ? "https://notonly[.]top/.*"
                                   : k === "collection_slug"
                                     ? "[a-zA-Z0-9_\\-]+"
@@ -552,7 +584,7 @@ export default function Admin() {
                       ])
                     }
                   >
-                    {file === "stock" ? "Добавить подарок" : "Добавить работу"}
+                    {file === "testimonials" ? "Добавить отзыв" : file === "stock" ? "Добавить подарок" : "Добавить работу"}
                   </button>
                 )}
                 <button disabled={!dirty} className="primary">
@@ -564,6 +596,6 @@ export default function Admin() {
         </>
       )}
       <p role="status">{busy ? "Запрос к GitHub…" : msg}</p>
-    </div>
+    </main>
   );
 }

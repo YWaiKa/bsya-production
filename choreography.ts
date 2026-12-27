@@ -11,12 +11,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 export function choreography() {
+  if (!motionOverride) return;
   const mm = gsap.matchMedia();
   mm.add(
-    motionOverride ? "all" : "(prefers-reduced-motion: no-preference)",
+    "all",
     () => {
       const scroll = new Lenis({
-        lerp: 0.078,
+        lerp: 0.16,
+        wheelMultiplier: 1.52,
         anchors: true,
         allowNestedScroll: true,
       });
@@ -27,9 +29,9 @@ export function choreography() {
       document.querySelectorAll(".marquee div").forEach((el, i) =>
         gsap.fromTo(
           el,
-          { x: i ? "-70vw" : "0vw" },
+          { x: i ? "-62vw" : "0vw" },
           {
-            x: i ? "0vw" : "-70vw",
+            x: i ? "0vw" : "-62vw",
             ease: "none",
             scrollTrigger: {
               trigger: ".marquee",
@@ -118,8 +120,7 @@ export function choreography() {
     },
   );
   mm.add(
-    "(min-width: 900px) and (hover:hover) and (pointer:fine)" +
-      (motionOverride ? "" : " and (prefers-reduced-motion:no-preference)"),
+    "(min-width: 900px) and (hover:hover) and (pointer:fine)",
     () => {
       if (navigator.maxTouchPoints || !document.querySelector(".mast")) return;
       gsap.set(".manifest", {
@@ -134,10 +135,10 @@ export function choreography() {
         scrollTrigger: {
           trigger: ".mast",
           start: "top top",
-          end: () => "+=" + innerHeight * 0.9,
+          end: () => "+=" + innerHeight * 0.42,
           pin: true,
           refreshPriority: 1,
-          scrub: 1,
+          scrub: 0.32,
         },
       });
       timeline
@@ -184,8 +185,7 @@ export function choreography() {
     },
   );
   mm.add(
-    "(hover:hover) and (pointer:fine)" +
-      (motionOverride ? "" : " and (prefers-reduced-motion:no-preference)"),
+    "(hover:hover) and (pointer:fine)",
     () => {
       if (navigator.maxTouchPoints) return;
       const dispose = document.querySelector(".gallery") ? covers() : () => {};
@@ -193,7 +193,7 @@ export function choreography() {
         opts = { signal: abort.signal };
       document
         .querySelectorAll<HTMLElement>(
-          ".actions a,.shopCTA,.contact,.fan,.folioCard,.endActions a",
+          ".actions .btn,.shopCTA,.contact,.fan,.folioCard,.endActions a",
         )
         .forEach((el) => {
           const card = el.matches(".folioCard"),

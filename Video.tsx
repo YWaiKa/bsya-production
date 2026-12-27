@@ -1,5 +1,4 @@
 import { motionPreference } from "./motionPreference";
-import { flushSync } from "react-dom";
 import { useLayoutEffect, useRef, useState } from "react";
 import {
   Play,
@@ -9,18 +8,30 @@ import {
   Maximize,
   Minimize,
   X,
+  ArrowUpRight,
+  ArrowLeft,
+  ArrowRight,
 } from "lucide-react";
-import { asset, t, type Item } from "./shared";
-import { Timeline } from "./Timeline";
+import { asset, t, telegramUrl, type Config, type Testimonial, type Item } from "./shared";
+import { useWorkLink, CopyLink } from "./useWorkLink";
+import ClientNotes from "./ClientNotes";
 import { Tabs } from "./Tabs";
 import "./player.css";
+import "./films.css";
 
 function clock(v: number) {
   return [Math.floor(v / 60), Math.floor(v % 60)]
     .map((n) => String(n).padStart(2, "0"))
     .join(":");
 }
-function Player({ item, close }: { item: Item; close: () => void }) {
+type PlayerProps = { item: Item; close: () => void; previous?: () => void; next?: () => void; tg: string };
+function filmContact(item: Item, tg: string) {
+  return tg + "?text=" + encodeURIComponent(t(
+    "Здравствуйте! Хочу обсудить монтаж в стиле «" + item.title + "». Формат: " + item.category + ".",
+    "Hi! I’d like to discuss a video in the style of " + item.title + ". Format: " + item.category + "."
+  ));
+}
+function Player({ item, close, previous, next, tg }: PlayerProps) {
   const dialog = useRef<HTMLDialogElement>(null),
     video = useRef<HTMLVideoElement>(null),
     stage = useRef<HTMLDivElement>(null);
@@ -59,11 +70,9 @@ function Player({ item, close }: { item: Item; close: () => void }) {
     el.volume = 1;
     const sync = () => expand(document.fullscreenElement === stage.current);
     const keys = (e: KeyboardEvent) => {
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLButtonElement
-      )
+      if (e.target instanceof HTMLInputElement || e.altKey || e.ctrlKey || e.metaKey)
         return;
+      if (e.key === " " && (e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement)) return;
       if (e.key === " " || e.key === "k") {
         e.preventDefault();
         toggle();
@@ -88,6 +97,7 @@ function Player({ item, close }: { item: Item; close: () => void }) {
     start();
     return () => {
       el.pause();
+      modal.close();
       modal.removeEventListener("keydown", keys);
       document.removeEventListener("fullscreenchange", sync);
     };
@@ -117,19 +127,22 @@ function Player({ item, close }: { item: Item; close: () => void }) {
       }
       data-lenis-prevent
       ref={dialog}
-      onClose={close}
+      onCancel={e => {e.preventDefault(); close();}}
       aria-label={item.title}
       onClick={(e) => {
-        if (e.target === dialog.current) dialog.current.close();
+        if (e.target === dialog.current) close();
       }}
     >
       <div className="viewer" ref={stage}>
         <div className="bar">
+          {previous && <button aria-label={t("Предыдущий ролик", "Previous film")} onClick={previous}><ArrowLeft /></button>}
           <strong>{item.title}</strong>
+          {next && <button aria-label={t("Следующий ролик", "Next film")} onClick={next}><ArrowRight /></button>}
+          <CopyLink />
           <button
             className="icon"
             aria-label="Close"
-            onClick={() => dialog.current?.close()}
+            onClick={close}
           >
             <X />
           </button>
@@ -170,17 +183,6 @@ function Player({ item, close }: { item: Item; close: () => void }) {
             />
           )}
         </video>
-        {muted && (
-          <button
-            className="recoverSound"
-            onClick={() => {
-              video.current!.muted = false;
-              start();
-            }}
-          >
-            {t("Включить звук", "Enable sound")}
-          </button>
-        )}
         {error ? (
           <button
             onClick={() => {
@@ -213,6 +215,7 @@ function Player({ item, close }: { item: Item; close: () => void }) {
             />
             <button
               aria-label="Sound"
+              aria-pressed={!muted}
               onClick={() => (video.current!.muted = !muted)}
             >
               {muted ? <VolumeX /> : <Volume2 />}
@@ -223,162 +226,117 @@ function Player({ item, close }: { item: Item; close: () => void }) {
           </div>
         )}
       </div>
+      {tg && !full && <a className="filmAsk" target="_blank" rel="noopener noreferrer" href={filmContact(item,tg)}>
+        {t("Обсудить похожий ролик","Discuss a similar film")} <ArrowUpRight />
+      </a>}
     </dialog>
   );
 }
-export default function Video({ videos }: { videos: Item[] }) {
-  const [filter, set] = useState(""),
-    [current, open] = useState<Item>();
+export default function Video({ videos, config, quotes }: { videos: Item[]; config: Config; quotes: Testimonial[] }) {
+  const [filter, set] = useState("");
+  const playable = videos.filter(v => v.url);
+  const links = useWorkLink("film", playable);
+  const current = playable[links.index];
+  const open = (item: Item) => links.show(playable.indexOf(item));
+  const tg = telegramUrl(config);
+  const feature = playable.find(v => v.category === "Product Motion" && !embed(v.url))
+    || playable.find(v => v.category !== "Reels / Shorts") || playable[0];
+  const items = videos.filter(v => !filter || v.category === filter);
+  const vertical = items.filter(v => v.category === "Reels / Shorts");
+  const widescreen = items.filter(v => v.category !== "Reels / Shorts");
+  const queue = items.filter(v => v.url);
+  const sequence = queue.includes(current) ? queue : playable;
+  const step = (i: number) => open(sequence[(sequence.indexOf(current) + sequence.length + i) % sequence.length]);
+  const actions = {
+    item: current,
+    close: links.close,
+    tg,
+    previous: sequence.length > 1 ? () => step(-1) : undefined,
+    next: sequence.length > 1 ? () => step(1) : undefined,
+  };
   useLayoutEffect(() => {
-    const videos = Array.from(
-      document.querySelectorAll<HTMLVideoElement>("main video"),
-    );
+    const previews = Array.from(document.querySelectorAll<HTMLVideoElement>(".clipThumb"));
     const pauseHidden = () => {
-      for (const v of videos)
-        if (document.hidden || (current && v.muted && !v.closest("dialog")))
-          v.pause();
+      if (current || document.hidden) previews.forEach(v => v.pause());
+      if (document.hidden) document.querySelector<HTMLVideoElement>("dialog video")?.pause();
     };
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries)
-        if (!entry.isIntersecting) (entry.target as HTMLVideoElement).pause();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (!entry.isIntersecting) (entry.target as HTMLVideoElement).pause();
     });
-    videos.forEach((v) => observer.observe(v));
+    previews.forEach(v => observer.observe(v));
     pauseHidden();
     document.addEventListener("visibilitychange", pauseHidden);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", pauseHidden);
-      videos.filter((v) => !v.closest("dialog")).forEach((v) => v.pause());
+      previews.forEach(v => v.pause());
     };
   }, [filter, current]);
-  const feature =
-    videos.find(
-      (v) => v.category === "Product Motion" && v.url && !embed(v.url),
-    ) || videos.find((v) => v.url && !embed(v.url));
-  const items = videos.filter((v) => !filter || v.category === filter);
   return (
     <>
-      <div className="page motionHead">
-        <div>
-          <small className="kicker">BSYA　/　MOTION STUDIO</small>
-          <h1>
-            {t("Видеомонтаж", "Video editing")}
-            <br />
-            <em>{t("и моушен", "& motion")}</em>
-          </h1>
-          <p>
-            {t(
-              "Монтируем Reels, Shorts и выпуски для YouTube. Создаём моушн-дизайн и рекламные ролики для продуктов. Стоимость согласуем после просмотра исходников.",
-              "Reels, Shorts, YouTube episodes, motion design and product films. We quote each project after reviewing your footage.",
-            )}
-          </p>
+      <section className="motionHead">
+        <div className="motionOffer">
+          <small className="studioLine"><span className="hatch" aria-hidden="true" />BSYA / MOTION STUDIO</small>
+          <h1>{t("Видеомонтаж", "Video editing")}<br /><em>{t("и моушен","& motion")}</em></h1>
+          <p>{t("Собираем короткие вертикальные ролики, выпуски для YouTube и продуктовую рекламу. Стоимость оценим по исходникам.", "Short vertical cuts, YouTube episodes and product films. Send your footage for a quote.")}</p>
+          {tg && <a className="btn primary" href={tg + "?text=" + encodeURIComponent(t("Здравствуйте! Хочу обсудить монтаж видео.", "Hi! I’d like to discuss video editing."))}>
+            {t("Обсудить монтаж","Discuss a video")} <ArrowUpRight /></a>}
         </div>
-        {feature && <Reel v={feature} open={open} />}
-      </div>
-      <Tabs value={filter} choose={set} />
-      <section className="grid films">
-        {items.map((v, i) => (
-          <article
-            key={v.url + v.title + i}
-            className="card"
-            onPointerEnter={(e) => {
-              if (
-                !document.hidden &&
-                e.pointerType === "mouse" &&
-                !motionPreference.matches
-              )
-                e.currentTarget
-                  .querySelector("video")
-                  ?.play()
-                  .catch(() => {});
-            }}
-            onPointerLeave={(e) =>
-              e.currentTarget.querySelector("video")?.pause()
-            }
-          >
-            <figure>
-              <img
-                src={v.cover ? asset(v.cover) : undefined}
-                alt=""
-                onError={(e) => {
-                  e.currentTarget.hidden = true;
-                }}
-              />
-              {v.url && !embed(v.url) && (
-                <video
-                  className="still"
-                  onPlaying={(e) => e.currentTarget.classList.add("playing")}
-                  onPause={(e) => e.currentTarget.classList.remove("playing")}
-                  onEnded={(e) => e.currentTarget.classList.remove("playing")}
-                  muted
-                  preload="metadata"
-                  playsInline
-                  src={asset(v.url) + "#t=0.25"}
-                />
-              )}
-              {!v.url && <span>{t("Анонс", "Coming soon")}</span>}
-            </figure>
-            <Timeline clip={v} />
-            <div className="heading">
-              <h3>{v.title}</h3>
-              <span>{v.category}</span>
-            </div>
-            {v.url && (
-              <button
-                className="filmOpen"
-                aria-label={t("Смотреть ", "Play ") + v.title}
-                onClick={() => flushSync(() => open(v))}
-              >
-                <span>
-                  <Play />
-                  {t("Смотреть", "Play")}
-                </span>
-              </button>
-            )}
-          </article>
-        ))}
-        {!items.length && <p>{t("Здесь пока нет работ", "No films yet")}</p>}
+        {feature && <Clip item={feature} open={open} hero />}
       </section>
-      {current &&
-        (embed(current.url) ? (
-          <Hosted
-            src={embed(current.url)}
-            item={current}
-            close={() => open(undefined)}
-          />
-        ) : (
-          <Player item={current} close={() => open(undefined)} />
-        ))}
+      <section className="films" aria-label={t("Портфолио видео","Video portfolio")}>
+        <div className="filmTitle">
+          <h2>{t("Работы","Films")} <small>({String(items.length).padStart(2,"0")})</small></h2>
+          <Tabs value={filter} choose={set} />
+        </div>
+        {[widescreen,vertical].map((group,i) => group.length > 0 &&
+          <div className={i ? "filmGrid verticalGrid" : "filmGrid"} key={i}>
+            {group.map((item,k) => <Clip key={item.url + k} item={item} open={open} />)}
+          </div>)}
+        {!items.length && <p>{t("В этом формате пока нет работ.", "No films in this format yet.")}</p>}
+      </section>
+      <ClientNotes quotes={quotes} />
+      {current && (embed(current.url) ?
+        <Hosted key={current.url} src={embed(current.url)} {...actions} /> :
+        <Player key={current.url} {...actions} />)}
     </>
   );
 }
 
-function Reel({ v, open }: { v: Item; open: (v: Item) => void }) {
+function Clip({item, open, hero=false}: { item:Item; open: (v:Item) => void; hero?:boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const [poster, showPoster] = useState(!!item.cover);
+  const local = item.url && !embed(item.url);
+  const label = t("Смотреть ", "Play ") + item.title;
   return (
-    <button
-      className="reelHero"
-      aria-label={v.title}
-      onClick={() => open(v)}
-      onPointerEnter={() => {
-        if (!document.hidden && !motionPreference.matches)
-          ref.current?.play().catch(() => {});
-      }}
-      onPointerLeave={() => ref.current?.pause()}
-    >
-      <video
-        ref={ref}
-        playsInline
-        muted
-        loop
-        preload="metadata"
-        src={asset(v.url)}
-        poster={asset(v.cover)}
-      />
-      <span>
-        <Play fill="currentColor" /> {v.title}
-      </span>
-    </button>
+    <article className={hero ? "reelHero" : "card"}>
+      <figure>
+        {poster && <img src={asset(item.cover)} alt="" loading={hero ? "eager":"lazy"}
+          fetchPriority={hero ? "high" : "auto"} decoding="async" onError={() => showPoster(false)}/>}
+        {!poster && <strong className="posterTitle">{item.title}</strong>}
+        {local && <video ref={ref} className="clipThumb" muted playsInline loop
+          preload="none" aria-hidden="true"
+          onPlaying={e => e.currentTarget.classList.add("playing")}
+          onPause={e => e.currentTarget.classList.remove("playing")}
+          onError={e => e.currentTarget.classList.remove("playing")}
+          src={asset(item.url)} />}
+        {item.url ? (
+          <button className="filmOpen" aria-haspopup="dialog" aria-label={label}
+            onPointerEnter={e => {
+              if (e.pointerType === "mouse" && !document.hidden && !motionPreference.matches)
+                ref.current?.play().catch(() => {});
+            }}
+            onPointerLeave={() => ref.current?.pause()}
+            onClick={() => open(item)}>
+            <span><Play fill="currentColor" />{hero && item.title}</span>
+          </button>
+        ) : <span className="coming">{t("Анонс", "Coming soon")}</span>}
+      </figure>
+      {!hero && <div className="filmCaption">
+        <h3>{item.title}</h3>
+        <small>{item.category}</small>
+      </div>}
+    </article>
   );
 }
 function embed(url: string) {
@@ -402,26 +360,31 @@ function Hosted({
   item,
   src,
   close,
-}: {
-  item: Item;
-  src: string;
-  close: () => void;
-}) {
+  previous,
+  next,
+  tg,
+}: PlayerProps & {src: string}) {
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
-    ref.current!.showModal();
+    const dialog = ref.current!;
+    dialog.showModal();
+    return () => dialog.close();
   }, []);
   return (
     <dialog
       className="screen hosted"
       ref={ref}
-      onClose={close}
+      onCancel={e => {e.preventDefault(); close();}}
+      aria-label={item.title}
       data-lenis-prevent
     >
       <div className="caseBar">
+        {previous && <button aria-label={t("Предыдущий ролик", "Previous film")} onClick={previous}><ArrowLeft /></button>}
         <strong>{item.title}</strong>
+        {next && <button aria-label={t("Следующий ролик", "Next film")} onClick={next}><ArrowRight /></button>}
         <div />
-        <a href={item.url} target="_blank" rel="noopener">
+        <CopyLink />
+        <a href={item.url} target="_blank" rel="noopener" aria-label={t("Открыть источник","Open original")}>
           ↗
         </a>
         <button aria-label="Close" onClick={close}>
@@ -434,6 +397,9 @@ function Hosted({
         allow="autoplay; fullscreen; picture-in-picture"
         allowFullScreen
       />
+      {tg && <a className="filmAsk" target="_blank" rel="noopener noreferrer" href={filmContact(item,tg)}>
+        {t("Обсудить похожий ролик","Discuss a similar film")} <ArrowUpRight />
+      </a>}
     </dialog>
   );
 }

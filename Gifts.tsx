@@ -71,21 +71,24 @@ export default function Gifts() {
     <div className="giftsPromo">
       <section className="launchGifts">
         <div>
-          <small>NOTONLY.TOP　/　TELEGRAM</small>
+          <small className="studioLine"><span className="hatch" aria-hidden="true" />NOTONLY.TOP / NFT</small>
           <h1>
             {t("Подарки", "Telegram")}
             <br />
             {t("Telegram", "Gifts")}
           </h1>
-          <Offer />
+          <p>{t("Выберите коллекцию, фон и номер. Сверьте цену в магазине и подтвердите сделку на FunPay после получения подарка.", "Pick a collection, background and number. Check the price in the store and confirm on FunPay after delivery.")}</p>
+          <a className="btn shopCTA" href={store}>{t("В магазин notonly.top","Visit notonly.top")} <ArrowUpRight /></a>
         </div>
-        <div className="fan" aria-hidden="true">
+        <div className="fan">
           {gifts.slice(0, 3).map((g, i) => (
             <div key={g.collection_slug + g.num} className={themes[i % 3]}>
-              <img src={photo(g)} onError={restore} alt="" />
+              <a href={/^https:\/\/notonly\.top\//.test(g.link) ? g.link : store}>
+              <img src={photo(g)} onError={restore} alt="" fetchPriority="high" />
               <b>
                 {g.collection} #{g.num}
               </b>
+              </a>
             </div>
           ))}
         </div>
@@ -97,7 +100,7 @@ export default function Gifts() {
         </span>
         <span>
           <ShieldCheck />
-          {t("Безопасная сделка через FunPay", "Secure checkout via FunPay")}
+          {t("Оплата через FunPay", "Checkout via FunPay")}
         </span>
         <span>
           <Layers3 />
@@ -183,42 +186,5 @@ export default function Gifts() {
         </a>
       </section>
     </div>
-  );
-}
-
-function Offer() {
-  const options = [
-    [
-      t("NFT-подарки", "NFT gifts"),
-      t(
-        "Выберите модель, фон и номер из коллекции. Стоимость каждой позиции указана в рублях.",
-        "Browse collectible models, backgrounds and serial numbers. Each listing shows a price in rubles.",
-      ),
-      t("Выбрать подарок", "Shop gifts"),
-    ],
-  ];
-  const [selected, select] = useState(0);
-  return (
-    <>
-      <div
-        className="offerSelect"
-        role="group"
-        aria-label={t("Выберите продукт", "Product")}
-      >
-        {options.map(([label], i) => (
-          <button
-            key={i}
-            aria-pressed={i === selected}
-            onClick={() => select(i)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <p aria-live="polite">{options[selected][1]}</p>
-      <a className="btn shopCTA" href={store}>
-        {options[selected][2]} · notonly.top <ArrowUpRight />
-      </a>
-    </>
   );
 }

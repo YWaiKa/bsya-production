@@ -6,7 +6,29 @@
   color: var(--fg);
   border: 1px solid var(--line);
   padding: 0;
+  border-radius:14px;
+  overscroll-behavior:contain;
 }
+.screen:focus {outline:none}
+.screen :focus-visible {outline-offset:-3px}
+.filmAsk {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:50px;
+  justify-content:center;
+  background:var(--a);
+  color:var(--bg);
+  font-size:15px;
+  font-weight:550;
+  letter-spacing:-.02em;
+}
+.filmAsk:hover {background:var(--fg)}
+.viewer .bar strong {font-size:14px;min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;flex:1}
+.viewer button:hover {color:var(--a)}
+.viewer .copyLink span:not(:empty) {right:-45px}
+.hosted .caseBar {padding-inline:10px;gap:4px}
+.hosted .caseBar a {width:44px;min-height:44px;display:grid;place-items:center}
 .screen.vertical {
   width: min(95vw, max(330px, 47dvh));
 }
@@ -17,13 +39,13 @@
   background: var(--panel);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  max-height: 96dvh;
+  max-height: calc(96dvh - 50px);
 }
 .viewer video {
   display: block;
   width: 100%;
   height: 100%;
-  max-height: calc(95dvh - 106px);
+  max-height: calc(96dvh - 154px);
   object-fit: contain;
   cursor: pointer;
   background: #0c0c10;
@@ -38,8 +60,8 @@
 .viewer .bar button {
   border: 0;
   padding: 0;
-  min-width: 32px;
-  width: 32px;
+  min-width: 44px;
+  width: 44px;
 }
 .viewer output {
   font: 11px var(--mono);
@@ -49,7 +71,9 @@
   margin: 0;
   flex: 1;
   cursor: pointer;
-  height: 36px;
+  min-width:28px;
+  height: 44px;
+  padding:0;
   border: 0;
 }
 .viewer:fullscreen,
@@ -65,8 +89,8 @@
 }
 @media (max-width: 500px) {
   .viewer .bar {
-    gap: 4px;
-    padding-inline: 8px;
+    gap: 2px;
+    padding-inline: 4px;
   }
   .viewer output {
     font-size: 10px;

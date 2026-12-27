@@ -10,7 +10,9 @@
     "solution": "Панорама задаёт масштаб дома. Поэтажные планы и расчёт стоимости меняются вместе с площадью участка.",
     "solutionEn": "A panorama establishes scale. Plans and estimates respond to changes in plot size.",
     "screens": [
-      "studio/forma.webp"
+      "art/cases/forma-overview.jpg",
+      "art/cases/forma-detail.jpg",
+      "art/cases/forma-mobile.jpg"
     ]
   },
   {
@@ -24,7 +26,9 @@
     "solution": "Покупатель сравнивает цвета прямо в каталоге и проверяет заказ в выдвижной корзине, не теряя место на странице.",
     "solutionEn": "Shoppers compare colors in the product grid and review a sliding cart without losing their place.",
     "screens": [
-      "studio/shift.webp"
+      "art/cases/shift-overview.jpg",
+      "art/cases/shift-detail.jpg",
+      "art/cases/shift-mobile.jpg"
     ]
   },
   {
@@ -38,7 +42,9 @@
     "solution": "Таблица меняется при выборе трассы. Рядом с календарём гонок пилот подбирает класс и машину.",
     "solutionEn": "Track filters update the leaderboard. Drivers choose their class and car alongside the race calendar.",
     "screens": [
-      "studio/grid.webp"
+      "art/cases/grid-overview.jpg",
+      "art/cases/grid-detail.jpg",
+      "art/cases/grid-mobile.jpg"
     ]
   },
   {
@@ -52,7 +58,9 @@
     "solution": "Меню разделено по способу приготовления. При смене зерна, объёма или молока сразу видна новая цена.",
     "solutionEn": "The menu groups drinks by brew method. Changing beans, size or milk updates the price instantly.",
     "screens": [
-      "studio/cotto.webp"
+      "art/cases/cotto-overview.jpg",
+      "art/cases/cotto-detail.jpg",
+      "art/cases/cotto-mobile.jpg"
     ]
   },
   {
@@ -66,7 +74,9 @@
     "solution": "График показывает динамику за выбранный период. В соседнем блоке можно проверить курс и сумму обмена ETH на USDT.",
     "solutionEn": "The chart follows the selected period. An adjacent swap panel shows the rate and estimated USDT output for ETH.",
     "screens": [
-      "studio/mint.webp"
+      "art/cases/mint-overview.jpg",
+      "art/cases/mint-detail.jpg",
+      "art/cases/mint-mobile.jpg"
     ]
   },
   {
@@ -80,7 +90,9 @@
     "solution": "Текст синхронизирован со звуком. Выбор слова переносит слушателя к нужной секунде записи.",
     "solutionEn": "Words are synced to audio. Selecting a word jumps straight to that moment in the recording.",
     "screens": [
-      "studio/echo.webp"
+      "art/cases/echo-overview.jpg",
+      "art/cases/echo-detail.jpg",
+      "art/cases/echo-mobile.jpg"
     ]
   }
 ]

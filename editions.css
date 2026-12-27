@@ -9,7 +9,12 @@
 @import "@fontsource-variable/raleway";
 @import "@fontsource-variable/merriweather";
 @import "@fontsource-variable/montserrat";
+#root:has(> .demo) {
+  width: 100%;
+}
 .demo .brandFoot {
+  background: var(--paper);
+  color: var(--ink);
   padding: 26px 5%;
   font-size: 14px;
   gap: 18px;
@@ -127,7 +132,7 @@
   align-items: center;
   padding: 3%;
   height: clamp(315px, 29vw, 490px);
-  background: #14454e url("./photography/collection.webp") 78% 39% / cover;
+  background: linear-gradient(90deg, #041b2a88, transparent 60%), #14454e url("/photography/collection.webp") 78% 39% / cover;
   color: #fff;
 }
 .dropBanner > div {
@@ -218,7 +223,7 @@
 .echo .speakers {
   background:
     linear-gradient(90deg, #0d2345f5, #0d23459a),
-    url("./photography/podcast.webp") center 40% / cover;
+    url("/photography/podcast.webp") center 40% / cover;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -262,13 +267,13 @@
   isolation: isolate;
 }
 .round0 {
-  background-image: url("./photography/road.webp");
+  background-image: url("/photography/road.webp");
 }
 .round1 {
-  background-image: url("./photography/garage.webp");
+  background-image: url("/photography/garage.webp");
 }
 .round2 {
-  background-image: url("./photography/sport.webp");
+  background-image: url("/photography/sport.webp");
 }
 .racePhoto:before {
   content: "";
@@ -345,7 +350,7 @@
   z-index: -1;
   background:
     linear-gradient(100deg, #0a302b 28%, transparent),
-    url("./photography/tokens.webp") right top/65% auto no-repeat;
+    url("/photography/tokens.webp") right top/65% auto no-repeat;
   opacity: 0.32;
   mix-blend-mode: luminosity;
 }
@@ -399,7 +404,7 @@
   padding: 4%;
   background:
     linear-gradient(90deg, #2c1309ad, transparent),
-    url("./photography/table.webp") center 53% / cover;
+    url("/photography/table.webp") center 53% / cover;
   color: white;
 }
 .coffeeCover h2 {
@@ -437,7 +442,7 @@
   gap: 5%;
 }
 .brew > div {
-  background: url("./photography/filter.webp") center/cover;
+  background: url("/photography/filter.webp") center/cover;
   min-height: 275px;
 }
 .brew h2 {

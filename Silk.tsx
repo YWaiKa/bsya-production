@@ -1,5 +1,6 @@
 import { motionPreference } from "./motionPreference";
 import { liquidField } from "./flow";
+import { asset } from "./shared";
 import { depth } from "./choreography";
 import liquid from "./liquid.glsl?raw";
 import { useEffect, useRef } from "react";
@@ -137,5 +138,5 @@ export default function Silk() {
       release();
     };
   }, []);
-  return <div aria-hidden className="silk" ref={host} />;
+  return <div aria-hidden className="silk" ref={host} style={{backgroundImage:'url("' + asset('art/ribbon.jpg') + '")',backgroundSize:'cover',backgroundPosition:'65% center'}} />;
 }

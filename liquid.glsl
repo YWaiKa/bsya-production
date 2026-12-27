@@ -1,39 +1,73 @@
-uniform sampler2D ripple; uniform float progress;
-varying vec2 v;
-uniform float t,aspect;
+uniform sampler2D ripple;
+uniform float progress, t, aspect;
 uniform vec2 light;
-float band(float x,float width){float a=x/width;return 1./(1.+a*a);}
+varying vec2 v;
+
+float beam(float d, float spread) {
+  float x = d / spread;
+  return 1. / (1. + x*x);
+}
+
+// Each coordinate across the sweep is one polished flute. Derivatives
+// soften its rims before a projected edge becomes smaller than a pixel.
+vec3 ribbon(vec3 base, vec2 p, float time, float layer) {
+  float y = p.y;
+  float bend = y * 5.2 + layer * 1.85 + .34*sin(time + layer);
+  float sweep = .32*sin(bend) + .13*sin(2.1*bend+.5+time*.36);
+  float x = p.x - sweep - y*.32;
+  float width = .245 + .085*cos(bend*1.35 - .25) + .032*sin(9.*y+time);
+  float s = x / width;
+  float z = 1. - abs(s);
+  float u = .5 + .5*s;
+  float rib = u * 30.;
+  float pixel = max(.001, fwidth(rib));
+  float local = fract(rib);
+  float n = local*2.-1.;
+  float edge = min(local,1.-local);
+  float aa = 1. - smoothstep(.28, 1.1, pixel);
+  float ridge = beam(edge, .052+pixel*.38) * aa;
+  float bevel = n*(.5+n*n*.5);
+  float tilt = (1.-.86*layer) * (.62*cos(bend) + .4*cos(2.1*bend+.5+time*.36));
+  float normal = (u-.5)*1.62 + tilt + bevel*.162*aa;
+  float a = normal + .18*sin(12.*y + time + 1.6*s);
+  float key = beam(a-.48,.125) + .36*beam(a-.56,.026);
+  float fill = beam(a+.525,.19);
+  float rim = beam(a+.215,.022);
+  float glint = beam(a+.76,.04) + beam(a-.82,.035);
+  vec3 ice = vec3(.83,.90,1.);
+  vec3 lilac = vec3(.665,.47,1.);
+  vec3 tint = mix(vec3(.2,.25,.98),vec3(.62,.19,.99),.5+.5*sin(5.*y + time + s*1.6));
+  vec3 color = vec3(.01,.012,.026) + tint * (.066+.07*normal*normal);
+  color += (.65*ice+.12*tint) * key + fill * tint*.93 + rim * lilac*.55;
+  color += mix(tint,ice,.7)*glint*.74;
+  color *= 1. - aa*(.48*pow(max(0.,-n),1.1) + .27*smoothstep(.78,.97,local));
+  color += ridge * (tint*.45 + ice*(.22+key*.42+fill*.45));
+  color += (.35*tint+.65*ice)*beam(z,.006);
+  float occlusion = .57 + .43*smoothstep(-.4,.35,cos(1.47*bend-.3*s+layer));
+  color *= occlusion * (1.-layer*.40);
+  base += tint*.12*beam(z,.19);
+  float inside = smoothstep(-fwidth(s),fwidth(s),z);
+  return mix(base,color,inside);
+}
+
 void main(){
- vec2 p=(v-.5)*vec2(min(aspect,2.),1.);
- vec2 d=(v-light)*vec2(aspect,1.);
- float touch=exp(-dot(d,d)*6.);
- float time=t*.42;
- p+=.065*(light-.5)+touch*vec2(.085,-.075);
- vec2 wake=texture2D(ripple,v).rg-vec2(128./255.);
- p+=wake*.23;
- p*=1.+progress*.48;
- p.y+=progress*.19*sin(p.x*6.-time*2.);
- float x=p.x,y=p.y;
- // Fold the surface twice, then light its changing slopes with elongated softboxes.
- float a=y+.21*sin(3.2*x+time)+.12*sin(4.6*y-2.2*x+time*.72);
- float b=x+.23*cos(4.5*a-1.6*x-time*.8);
- float h=a+.145*sin(5.*b+1.5*a-time*1.24)+.04*cos(9.*a-3.*b+time);
- float slope=sin(9.*h+1.3*sin(4.*b+time))+.38*sin(13.*a+2.*x-time);
- float r=slope+.32*sin(4.*x-time*.6);
- vec3 violet=vec3(.486,.227,.929),blue=vec3(.231,.51,.965);
- vec3 tint=mix(violet,blue,.5+.5*sin(3.5*b+3.*a+time));
- float shade=.42+.58*smoothstep(-.8,.65,cos(5.*a-3.*x+time));
- vec3 c=vec3(.014,.014,.032);
- c+=tint*(.16*band(r-.32,.45)+.25*band(r+.66,.28)+.68*band(r-.57,.095))*shade;
- c+=mix(tint,vec3(.89,.94,1.),.6)*shade*(1.15*band(r-.64,.034)+.31*band(r+.76,.036));
- c+=tint*band(r+.9,.07)*.38;
- float split=.009+.05*length(wake)+.013*progress;
- vec3 rim=vec3(band(r-.68-split,.013),band(r-.68,.013),band(r-.68+split,.013));
- c+=rim*shade*.76;
- c+=tint*(.16+.42*progress)*exp(-abs(r-.55)*2.)+.5*length(wake)*tint;
- c+=.24*tint*touch;
- c*=.64+.36*cos(3.*h-2.*b);
- float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
- gl_FragColor=vec4(c+.021*(grain-.5),1.);
+  float time = t*.35;
+  float mobile = 1.-smoothstep(.55,1.3,aspect);
+  float span = mix(min(aspect,2.1),.98,mobile);
+  vec2 p = (v - vec2(.752, .51))*vec2(span, 1.);
+  vec2 delta = (v-light)*vec2(aspect,1.);
+  float touch = exp(-dot(delta,delta)*6.);
+  vec2 wake = texture2D(ripple,v).rg - vec2(128./255.);
+  p += .094*(light-.5) + touch*vec2(.055,-.038) + .215*wake;
+  p *= 1. + progress*.38;
+  p.x += progress*.15*sin(8.*p.y - time*2.);
+  p.y += .038*sin(time*.8);
+  vec3 color = vec3(.022,.021,.045);
+  color += vec3(.068,.022,.16) * exp(-length(p)*2.1);
+  color = ribbon(color,p+vec2(-.24,.19),time*.8,1.);
+  color = ribbon(color,p,time,0.);
+  color += vec3(.14,.08,.36)*touch*.39;
+  float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
+  gl_FragColor=vec4(color+.026*(grain-.5),1.);
 }
 

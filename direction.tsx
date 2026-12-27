@@ -26,6 +26,7 @@ export function reveal(initial: boolean) {
     shade.ariaLabel = t("Пропустить заставку", "Skip intro");
     shade.append(logo.cloneNode(true), counter);
     document.body.append(shade);
+    shade.focus({preventScroll:true});
     // Warm up the large text layer beneath the opaque intro without changing GSAP state.
     const warm = document
       .querySelector(".manifest")
@@ -76,7 +77,7 @@ export function reveal(initial: boolean) {
         at,
       )
       .from(
-        ".introText p,.introText .actions",
+        ".introText p,.introText .actions,.spotlight",
         { opacity: 0, y: 28, duration: 0.7, stagger: 0.1 },
         at + 0.2,
       );
@@ -86,7 +87,7 @@ export async function cover(index: number) {
   const panel = document.createElement("div");
   panel.className = "pageCurtain";
   const label = document.createElement("strong");
-  label.textContent = ["WEB DEVELOPMENT", "MOTION & VIDEO", "TELEGRAM GIFTS"][
+  label.textContent = ["WEB DEVELOPMENT", "MOTION & VIDEO", "TELEGRAM GIFTS", "GRAPHIC DESIGN"][
     index
   ];
   panel.append("0" + (index + 1), label);

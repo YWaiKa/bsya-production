@@ -1,13 +1,18 @@
-// Motion is on by default. Keep a visitor's explicit opt-out between visits.
+import { readSetting, saveSetting } from "./storage";
+
 const choice = new URLSearchParams(location.search).get("motion");
-export const motionOverride =
-  choice === "full" ||
-  (choice !== "off" && localStorage.getItem("bsya.motion") !== "off");
-export const motionPreference = matchMedia(motionOverride ? "not all" : "all");
+const preference = choice || readSetting("bsya.motion");
+export const motionPreference = matchMedia(
+  preference === "full" ? "not all" :
+  preference === "off" ? "all" : "(prefers-reduced-motion: reduce)",
+);
+export const motionOverride = !motionPreference.matches;
 document.documentElement.toggleAttribute("data-reduced", !motionOverride);
+motionPreference.addEventListener("change", () => location.reload());
 export function togglePreview() {
-  localStorage.setItem("bsya.motion", motionOverride ? "off" : "full");
   const url = new URL(location.href);
-  url.searchParams.delete("motion");
+  const next = motionOverride ? "off" : "full";
+  if (saveSetting("bsya.motion", next)) url.searchParams.delete("motion");
+  else url.searchParams.set("motion", next);
   location.replace(url.href);
 }

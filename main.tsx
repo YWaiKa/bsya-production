@@ -19,7 +19,8 @@ import "./foundation.css";
 import "./showcase.css";
 
 import "@fontsource-variable/jetbrains-mono";
-import { route, root, t, en, language, type Item, type Config } from "./shared";
+import { route, root, t, en, language, telegramUrl, type Config } from "./shared";
+import { readSetting, saveSetting } from "./storage";
 import Web from "./Web";
 const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
 if (icon) icon.href = new URL(root + "favicon.svg", location.origin).href;
@@ -27,10 +28,11 @@ const nav = [
   t("Разработка сайтов", "Web development"),
   t("Видеомонтаж и моушен", "Video & motion"),
   t("Подарки Telegram", "Telegram Gifts"),
+  t("Графический дизайн", "Graphic design"),
 ];
-const urls = ["", "video/", "telegram-nft/"];
+const urls = ["", "video/", "telegram-nft/", "design/"];
 document.documentElement.lang = en ? "en" : "ru";
-document.documentElement.dataset.theme = localStorage.theme || "dark";
+document.documentElement.dataset.theme = readSetting("theme") === "light" ? "light" : "dark";
 function Logo() {
   return (
     <a className="logo" href={root} aria-label="BSYA Production">
@@ -51,37 +53,59 @@ function Site({
   children: React.ReactNode;
 }) {
   const [open, menu] = useState(false),
-    [light, theme] = useState(localStorage.theme === "light");
+    [light, theme] = useState(document.documentElement.dataset.theme === "light");
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") menu(false);
+    const header = document.querySelector("header")!;
+    let before = window.scrollY;
+    const follow = () => {
+      const top = window.scrollY;
+      if (Math.abs(top - before) < 6 && top > 8) return;
+      header.classList.toggle("away", top > 128 && top > before);
+      header.classList.toggle("floating", top > 10);
+      before = top;
     };
-    window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
+    const dismiss = (e: Event) => {
+      if (e.target instanceof Node && !header.contains(e.target)) menu(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && header.querySelector("nav.show")) {
+        menu(false);
+        header.querySelector<HTMLButtonElement>(".burger")?.focus({ preventScroll: true });
+      }
+    };
+    const ac = new AbortController();
+    const options = { signal: ac.signal };
+    window.addEventListener("keydown", esc, options);
+    window.addEventListener("scroll", follow, { ...options, passive: true });
+    document.addEventListener("pointerdown", dismiss, options);
+    document.addEventListener("focusin", dismiss, options);
+    follow();
+    return () => ac.abort();
   }, []);
-  useEffect(() => {
-    if (location.hash === "#work")
-      document.getElementById("work")?.scrollIntoView();
-  }, []);
-  const direct = config.telegram && config.telegram !== "@your_telegram";
-  const telegram = direct
-    ? "https://t.me/" + config.telegram.replace("@", "")
-    : root + "#brief";
+  const direct = telegramUrl(config);
+  const telegram = direct || root + "#brief";
   useLayoutEffect(choreography, []);
   return (
     <>
+      <a href="#content" className="skipLink">{t("К содержанию", "Skip to content")}</a>
       <header>
         <Logo />
-        <nav className={open ? "show" : ""}>
+        <nav id="navigation" aria-label={t("Разделы", "Sections")} className={open ? "show" : ""} onClick={() => menu(false)}>
           {nav.map((v, i) => (
             <a
               key={v}
               className={i === index ? "active" : ""}
+              aria-current={i === index ? "page" : undefined}
               href={root + urls[i]}
             >
               {v}
             </a>
           ))}
+          <div className="menuExtras">
+            <a href={root + "#work"}>{t("Смотреть работы", "View work")}</a>
+            <a href={root + "#brief"}>{t("Заполнить бриф", "Start a brief")}</a>
+            {direct && <a href={direct}>Telegram <ArrowUpRight /></a>}
+          </div>
         </nav>
         <div className="tools">
           <button
@@ -100,7 +124,7 @@ function Site({
           >
             {motionOverride ? <Pause /> : <Play />}
           </button>
-          <button className="plain" onClick={language}>
+          <button className="plain" aria-label={t("Switch to English", "Переключить на русский")} onClick={language}>
             <b className={!en ? "active" : ""}>RU</b> /{" "}
             <b className={en ? "active" : ""}>EN</b>
           </button>
@@ -108,27 +132,34 @@ function Site({
             className="icon"
             aria-label={t("Сменить тему", "Toggle theme")}
             onClick={() => {
-              document.documentElement.dataset.theme = localStorage.theme =
-                light ? "dark" : "light";
+              document.documentElement.dataset.theme = light ? "dark" : "light";
+              saveSetting("theme", document.documentElement.dataset.theme);
               theme(!light);
             }}
           >
             {light ? <Moon /> : <Sun />}
           </button>
           <a className="btn contact" href={telegram}>
-            {direct ? t("Связаться", "Contact") : t("К брифу", "Brief")}
+            {direct ? "Telegram" : t("К брифу", "Brief")}
             <ArrowUpRight />
           </a>
           <button
             aria-label="Menu"
+            aria-controls="navigation"
+            aria-expanded={open}
             className="icon burger"
-            onClick={() => menu(!open)}
+            onClick={() => {
+              menu(!open);
+              if (!open) requestAnimationFrame(() =>
+                document.querySelector<HTMLAnchorElement>("#navigation a")?.focus({preventScroll:true})
+              );
+            }}
           >
             {open ? <X /> : <Menu />}
           </button>
         </div>
       </header>
-      <main>{children}</main>
+      <main id="content" tabIndex={-1}>{children}</main>
       <Footer config={config} nav={nav} urls={urls} />
     </>
   );
@@ -136,7 +167,6 @@ function Site({
 const container = document.getElementById("root")!;
 const app = createRoot(container);
 const motion = motionPreference;
-const easing = "cubic-bezier(0.16,1,0.3,1)";
 let pending = 0;
 let current = "";
 const data = async (name: string) => {
@@ -149,7 +179,7 @@ const data = async (name: string) => {
 async function renderPage(path: string, url: URL, push = false) {
   const id = ++pending;
   const index =
-    path === "video" ? 1 : path === "telegram-nft" || path === "gifts" ? 2 : 0;
+    path === "video" ? 1 : path === "design" ? 3 : path === "telegram-nft" || path === "gifts" ? 2 : 0;
   let content;
   if (path === "admin") {
     const { default: Admin } = await import("./Admin");
@@ -158,28 +188,30 @@ async function renderPage(path: string, url: URL, push = false) {
     const { default: Demo } = await import("./Demo");
     content = <Demo key={path} slug={path.slice(5)} />;
   } else {
-    const [config, items, feature] = await Promise.all([
+    const [config, items, feature, quotes] = await Promise.all([
       data("config"),
       index === 0
         ? data("sites")
         : index === 1
           ? data("videos")
-          : Promise.resolve([]),
+          : index === 3 ? data("design") : Promise.resolve([]),
       index === 1
         ? import("./Video")
         : index === 2
           ? import("./Gifts")
           : Promise.resolve(null),
+      index !== 2 ? data("testimonials").catch(() => []) : Promise.resolve([]),
     ]);
     const Feature = feature?.default;
+    const Design = index === 3 ? (await import("./Design")).default : null;
     content = (
       <Site key={path} index={index} config={config}>
-        {Feature ? <Feature videos={items} /> : <Web sites={items} />}
+        {Design ? <Design items={items} config={config} /> : Feature ? <Feature videos={items} config={config} quotes={quotes} /> : <Web sites={items} config={config} quotes={quotes} />}
       </Site>
     );
   }
   if (pending !== id) return;
-  const changing = !!container.firstElementChild;
+  const changing = !!container.querySelector("header, .demo, .adminPage");
   const uncover = changing && !motion.matches ? await cover(index) : null;
   if (id !== pending) {
     await uncover?.();
@@ -210,7 +242,7 @@ function localPath(url: URL) {
     .slice(root.length)
     .replace(/index\.html$/, "")
     .replace(/\/$/, "");
-  return /^(?:video|telegram-nft|gifts|demo\/(?:forma|shift|echo|grid|mint|cotto))?$/.test(
+  return /^(?:video|design|telegram-nft|gifts|demo\/(?:forma|shift|echo|grid|mint|cotto))?$/.test(
     path,
   )
     ? path

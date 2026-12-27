@@ -1,158 +1,14 @@
-.motionHead,
 .launchGifts {
-  display: grid;
-  grid-template-columns: 48% 49%;
-  align-items: center;
-  gap: 3%;
-  padding: 6vw var(--pad);
+  display:grid;
+  grid-template-columns:48% 49%;
+  align-items:center;
+  gap:3%;
+  padding:6vw var(--pad);
 }
-.motionHead h1,
-.launchGifts h1 {
-  font-size: 6.25vw;
-  margin: 22px 0;
-}
-.motionHead em {
-  font-style: normal;
-  color: var(--a);
-}
-.motionHead p,
-.launchGifts p {
-  max-width: 42ch;
-  font-size: clamp(16px, 1.3vw, 24px);
-  color: var(--muted);
-}
-.reelHero,
-figure {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--panel);
-}
-.reelHero video,
-figure img {
-  width: 100%;
-  display: block;
-}
-.reelHero span,
-.filmOpen span {
-  position: absolute;
-  bottom: 18px;
-  left: 18px;
-  background: #111119b0;
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 19px;
-  border-radius: 50px;
-  backdrop-filter: blur(16px);
-}
-.filters {
-  margin: 0 var(--pad);
-  gap: 8px;
-}
-.filters button {
-  position: relative;
-}
-.filters button div {
-  position: absolute;
-  inset: 0;
-  background: var(--fg);
-  border-radius: 50px;
-}
-.filters button span {
-  position: relative;
-}
-.filters button[aria-pressed="true"] {
-  color: var(--bg);
-}
-.films,
-.giftShelf,
-.purchase ol,
-.perks {
-  display: grid;
-  gap: 3vw;
-}
-.films {
-  margin-top: 42px;
-  grid-template-columns: 40% 1fr;
-  align-items: start;
-}
-.films .card {
-  position: relative;
-  min-width: 0;
-}
-.films .card:first-child {
-  grid-row: span 2;
-}
-.films .card:only-child {
-  width: min(920px, 100%);
-  grid-column: 1/-1;
-}
-.films .card:only-child img {
-  max-height: 68vh;
-  object-fit: contain;
-}
-.films .heading {
-  margin: 16px 0;
-  flex-direction: row;
-  align-items: center;
-  font-size: 13px;
-  color: var(--muted);
-}
-.films h3 {
-  color: var(--fg);
-}
-.still,
-.filmOpen {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.still:not(.playing) {
-  opacity: 0;
-}
-figure:has(img[hidden]) .still {
-  position: static;
-  opacity: 1;
-}
-.filmOpen span {
-  top: 14px;
-  bottom: auto;
-  left: 12px;
-}
-.filmOpen:hover span {
-  background: #6950bb;
-}
-.register {
-  margin-top: 12px;
-}
-.audio {
-  display: flex;
-  align-items: center;
-  gap: 0.22%;
-  height: 24px;
-  position: relative;
-  margin: 8px auto;
-}
-.audio i {
-  flex: 1;
-  background: var(--a);
-  opacity: 0.7;
-}
-.audio b {
-  position: absolute;
-  height: 100%;
-  width: 2px;
-  background: var(--fg);
-}
-.hosted iframe {
-  width: 100%;
-  aspect-ratio: 16/9;
-  border: none;
-}
+.launchGifts h1 {font-size:clamp(54px,7.2vw,170px);margin:22px 0}
+.launchGifts p {max-width:38ch;font-size:clamp(16px,1.3vw,24px);color:var(--muted)}
+.giftShelf,.purchase ol,.perks {display:grid;gap:3vw}
+.register {margin-top:12px}
 .launchGifts {
   overflow: hidden;
   background:
@@ -167,15 +23,6 @@ figure:has(img[hidden]) .still {
 }
 .launchGifts small {
   color: var(--a);
-}
-.offerSelect {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin: 32px 0 16px;
-}
-.launchGifts p {
-  min-height: 4.7em;
 }
 .shopCTA {
   margin-top: 20px;
@@ -201,6 +48,7 @@ figure:has(img[hidden]) .still {
   transition: translate 0.65s;
 }
 .fan img {
+  aspect-ratio:1;
   width: 100%;
   display: block;
   border-radius: 14%;
@@ -211,10 +59,10 @@ figure:has(img[hidden]) .still {
   padding: 5% 0;
   font-size: clamp(11px, 1vw, 22px);
 }
-.fan > div:first-child {
+.fan > div:first-child:not(:only-child) {
   transform: translate(-36%, 3%) rotate(-19deg) rotateY(15deg);
 }
-.fan > div:last-child {
+.fan > div:last-child:not(:only-child) {
   transform: translate(36%, 4%) rotate(18deg) rotateY(-15deg);
 }
 .fan > div:nth-child(2) {
@@ -227,6 +75,8 @@ figure:has(img[hidden]) .still {
 .fan:hover > div:last-child {
   translate: 9% -3%;
 }
+.fan > div:is(:hover,:focus-within) {z-index:4;translate:0 -6%}
+.fan a {display:block}
 .giftShelf,
 .purchase ol,
 .perks {
@@ -252,6 +102,7 @@ figure:has(img[hidden]) .still {
   border-radius: 20px;
 }
 .collectible img {
+  aspect-ratio:1;
   display: block;
   width: 100%;
   transition: scale 0.55s;
@@ -315,39 +166,49 @@ figure:has(img[hidden]) .still {
   }
 }
 @media (max-width: 720px) {
-  .motionHead,
   .launchGifts,
-  .films,
   .perks,
   .giftShelf,
   .purchase ol {
     grid-template-columns: 100%;
     gap: 30px;
   }
-  .launchGifts,
-  .motionHead {
+  .launchGifts {
     padding-block: 36px;
   }
-  .motionHead h1,
   .launchGifts h1 {
     font-size: 12vw;
   }
   .fan {
     margin: 10px 5% 28px;
   }
-  .offerSelect button,
-  .filters button {
-    font-size: 11px;
-    padding: 7px;
-  }
   .purchase li {
     padding: 26px;
   }
 }
 
-@media (min-width: 721px) and (max-width: 1000px) {
-  .offerSelect button {
-    font-size: 11px;
-    padding: 7px;
-  }
+.clientNotes {
+  display:grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+  gap:4vw;
+  margin:var(--gap) var(--pad);
+  padding-block:clamp(35px,5vw,110px);
+  border-block:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+.clientNotes h2 {font-size:clamp(25px,2.4vw,48px);margin-bottom:20px}
+.clientNotes blockquote {margin:0 0 28px;font-size:clamp(24px,3vw,64px);line-height:1.15;letter-spacing:-.04em;text-wrap:pretty;white-space:pre-line}
+.clientNotes blockquote:before {content:"“";color:var(--a);margin-right:.05em}
+.clientNotes blockquote:after {content:"”";color:var(--a)}
+.clientNotes figcaption {color:var(--muted)}
+.clientNotes figcaption strong {color:var(--fg)}
+.clientNotes figcaption a {display:inline-flex;min-height:44px;align-items:center;margin-left:12px;gap:4px;color:var(--a)}
+.clientNotes figcaption a:hover {text-decoration:underline}
+.copyLink {position:relative}
+.copyLink span:not(:empty) {position:absolute;z-index:5;right:0;top:calc(100% + 6px);padding:10px 16px;white-space:nowrap;color:var(--bg);background:var(--fg);font-size:13px;border-radius:8px}
+@media(max-width:720px) {
+  .clientNotes {grid-template-columns:100%;gap:30px}
+  .clientNotes > div {display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .clientNotes h2 {margin-bottom:0}
+  .clientNotes .row {gap:4px;flex-wrap:nowrap}
 }
