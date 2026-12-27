@@ -11,6 +11,7 @@ with sync_playwright() as pw:
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('response', lambda r: errors.append(r.url) if r.status >= 400 else None)
     p.context.grant_permissions(['clipboard-read','clipboard-write'])
+    p.add_init_script("sessionStorage.setItem('bsya.tabMotion','off')")
     p.goto(base)
     p.wait_for_selector('.mast canvas')
     p.evaluate('document.fonts.ready')
